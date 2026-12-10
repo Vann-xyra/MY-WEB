@@ -1,0 +1,844 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Koleksi lima lagu favorit Evan dalam pemutar musik pribadi.">
+    <title>Musik Favorit — EVAN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101820;
+            --navy-soft: #17232d;
+            --panel: #1c2933;
+            --gold: #d6bd8a;
+            --cream: #f5f1e8;
+            --muted: #a6adb2;
+            --line: rgba(214, 189, 138, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--navy);
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(16, 24, 32, 0.96);
+        }
+
+        .navbar {
+            max-width: 1180px;
+            min-height: 82px;
+            margin: auto;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.83rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1080px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        .hero {
+            padding: 85px 0 55px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            font-family: "Playfair Display", serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .hero h1 {
+            margin: 18px 0;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+        }
+
+        .music-section {
+            padding: 25px 0 100px;
+        }
+
+        .music-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 55px;
+            align-items: start;
+        }
+
+        .player {
+            position: sticky;
+            top: 25px;
+            padding: 28px;
+            border: 1px solid var(--line);
+            background: var(--navy-soft);
+        }
+
+        .player-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .player-cover {
+            width: 100%;
+            aspect-ratio: 1;
+            margin: 25px 0;
+            overflow: hidden;
+            background: var(--panel);
+            border: 1px solid var(--line);
+        }
+
+        .player-cover img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .track-info {
+            min-height: 78px;
+        }
+
+        .track-info h2 {
+            font-size: 1.9rem;
+        }
+
+        .track-info p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .progress-area {
+            margin-top: 25px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            border-radius: 10px;
+            background: rgba(245, 241, 232, 0.16);
+            cursor: pointer;
+            accent-color: var(--gold);
+        }
+
+        .time-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 22px;
+        }
+
+        .control-button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--cream);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .control-button:hover {
+            color: var(--gold);
+            border-color: var(--line);
+        }
+
+        .control-button.play {
+            width: 54px;
+            height: 54px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 1.35rem;
+        }
+
+        .control-button.play:hover {
+            background: var(--cream);
+        }
+
+        .volume-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .volume-area input {
+            width: 100%;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        .playlist-heading {
+            margin-bottom: 22px;
+        }
+
+        .playlist-heading h2 {
+            margin-top: 10px;
+            font-size: 2rem;
+        }
+
+        .playlist-heading p {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .playlist {
+            border-top: 1px solid var(--line);
+        }
+
+        .track {
+            display: grid;
+            grid-template-columns: 34px 52px 1fr 28px;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 15px 8px;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .track:hover,
+        .track.active {
+            background: rgba(214, 189, 138, 0.07);
+        }
+
+        .track-number {
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        .track-cover {
+            width: 52px;
+            height: 52px;
+            overflow: hidden;
+            background: var(--panel);
+        }
+
+        .track-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .track-details {
+            min-width: 0;
+        }
+
+        .track-details strong {
+            display: block;
+            overflow: hidden;
+            font-size: 0.94rem;
+            font-weight: 600;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .track-details span {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .track-indicator {
+            color: var(--gold);
+            text-align: center;
+        }
+
+        .music-note {
+            margin-top: 35px;
+            padding: 24px;
+            border-left: 2px solid var(--gold);
+            background: var(--navy-soft);
+        }
+
+        .music-note p {
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        footer {
+            padding: 28px 24px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                padding-top: 15px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .music-layout {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .player {
+                position: static;
+                max-width: 520px;
+                width: 100%;
+                margin: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 36px, 1080px);
+            }
+
+            .hero {
+                padding: 65px 0 40px;
+            }
+
+            .music-section {
+                padding-bottom: 75px;
+            }
+
+            .player {
+                padding: 22px;
+            }
+
+            .track {
+                grid-template-columns: 25px 45px 1fr 22px;
+                gap: 10px;
+                padding: 13px 4px;
+            }
+
+            .track-cover {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigasi utama website -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="Index.html" class="brand">EVAN.</a>
+
+            <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+                MENU
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="Index.html">Beranda</a></li>
+                <li><a href="Tentang.html">Tentang</a></li>
+                <li><a href="Perjalanan.html">Perjalanan</a></li>
+                <li><a href="Hobi.html">Hobi</a></li>
+                <li><a href="Karya.html">Karya</a></li>
+                <li><a href="Video.html">Video</a></li>
+                <li><a href="Musik.html" class="active">Musik</a></li>
+                <li><a href="Kontak.html">Kontak</a></li>
+                <li><a href="Rahasia.html">Rahasia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Pengantar halaman musik -->
+        <section class="hero">
+            <div class="container">
+                <span class="eyebrow">Personal playlist / 01</span>
+                <h1>Lima lagu yang punya tempat di <span>daftar putarku.</span></h1>
+                <p>
+                    Setiap orang punya lagu yang selalu ingin diputar kembali.
+                    Berikut lima lagu pilihanku yang bisa kamu dengarkan langsung
+                    melalui pemutar musik di halaman ini.
+                </p>
+            </div>
+        </section>
+
+        <!-- Pemutar musik dan daftar lagu -->
+        <section class="music-section">
+            <div class="container">
+                <div class="music-layout">
+
+                    <section class="player" aria-label="Pemutar musik">
+                        <div class="player-label">
+                            <span>EVAN / PLAYER</span>
+                            <span>TOP 05</span>
+                        </div>
+
+                        <div class="player-cover">
+                            <img id="currentCover" src="assets/images/music/duka.jpg" alt="Sampul lagu Duka">
+                        </div>
+
+                        <div class="track-info">
+                            <h2 id="currentTitle">Duka</h2>
+                            <p id="currentArtist">Last Child</p>
+                        </div>
+
+                        <audio id="audioPlayer" preload="metadata">
+                            <source src="assets/audio/duka.mp3" type="audio/mpeg">
+                            Browser kamu tidak mendukung pemutaran audio HTML5.
+                        </audio>
+
+                        <div class="progress-area">
+                            <input
+                                type="range"
+                                id="progressBar"
+                                class="progress-bar"
+                                min="0"
+                                max="100"
+                                value="0"
+                                step="0.1"
+                                aria-label="Posisi pemutaran lagu"
+                            >
+
+                            <div class="time-labels">
+                                <span id="currentTime">0:00</span>
+                                <span id="duration">0:00</span>
+                            </div>
+                        </div>
+
+                        <div class="player-controls">
+                            <button class="control-button" id="previousButton" type="button" aria-label="Lagu sebelumnya">
+                                &#9198;
+                            </button>
+
+                            <button class="control-button play" id="playButton" type="button" aria-label="Putar lagu">
+                                &#9654;
+                            </button>
+
+                            <button class="control-button" id="nextButton" type="button" aria-label="Lagu berikutnya">
+                                &#9197;
+                            </button>
+                        </div>
+
+                        <div class="volume-area">
+                            <label for="volumeBar">VOLUME</label>
+                            <input
+                                type="range"
+                                id="volumeBar"
+                                min="0"
+                                max="1"
+                                value="0.8"
+                                step="0.01"
+                            >
+                        </div>
+                    </section>
+
+                    <section class="playlist-section">
+                        <div class="playlist-heading">
+                            <span class="eyebrow">Pilihan pribadi</span>
+                            <h2>Top 5 Favorites.</h2>
+                            <p>Pilih salah satu lagu untuk mulai mendengarkan.</p>
+                        </div>
+
+                        <div class="playlist" id="playlist">
+
+                            <button class="track active" type="button" data-index="0">
+                                <span class="track-number">01</span>
+                                <span class="track-cover">
+                                    <img src="assets/images/music/duka.jpg" alt="Sampul Duka">
+                                </span>
+                                <span class="track-details">
+                                    <strong>Duka</strong>
+                                    <span>Last Child</span>
+                                </span>
+                                <span class="track-indicator">♪</span>
+                            </button>
+
+                            <button class="track" type="button" data-index="1">
+                                <span class="track-number">02</span>
+                                <span class="track-cover">
+                                    <img src="assets/images/music/museum-duka.jpg" alt="Sampul Museum Duka">
+                                </span>
+                                <span class="track-details">
+                                    <strong>Museum Duka</strong>
+                                    <span>for Revenge, YB & Tepe</span>
+                                </span>
+                                <span class="track-indicator">♪</span>
+                            </button>
+
+                            <button class="track" type="button" data-index="2">
+                                <span class="track-number">03</span>
+                                <span class="track-cover">
+                                    <img src="assets/images/music/pulang.jpg" alt="Sampul Pulang">
+                                </span>
+                                <span class="track-details">
+                                    <strong>Pulang</strong>
+                                    <span>for Revenge</span>
+                                </span>
+                                <span class="track-indicator">♪</span>
+                            </button>
+
+                            <button class="track" type="button" data-index="3">
+                                <span class="track-number">04</span>
+                                <span class="track-cover">
+                                    <img src="assets/images/music/penyangkalan.jpg" alt="Sampul Penyangkalan">
+                                </span>
+                                <span class="track-details">
+                                    <strong>Penyangkalan</strong>
+                                    <span>for Revenge</span>
+                                </span>
+                                <span class="track-indicator">♪</span>
+                            </button>
+
+                            <button class="track" type="button" data-index="4">
+                                <span class="track-number">05</span>
+                                <span class="track-cover">
+                                    <img src="assets/images/music/serana.jpg" alt="Sampul Serana">
+                                </span>
+                                <span class="track-details">
+                                    <strong>Serana</strong>
+                                    <span>for Revenge</span>
+                                </span>
+                                <span class="track-indicator">♪</span>
+                            </button>
+
+                        </div>
+
+                        <aside class="music-note">
+                            <p>
+                                Ini adalah daftar putar pribadiku. Urutannya bukan
+                                peringkat kualitas, melainkan lima lagu yang kupilih
+                                untuk mengisi halaman musik di website ini.
+                            </p>
+                        </aside>
+                    </section>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 EVAN — Website Pribadi.</p>
+    </footer>
+
+    <script>
+        // Data lagu dan lokasi file audio serta sampulnya
+        const songs = [
+            {
+                title: "Duka",
+                artist: "Last Child",
+                audio: "assets/audio/duka.mp3",
+                cover: "assets/images/music/duka.jpg"
+            },
+            {
+                title: "Museum Duka",
+                artist: "for Revenge, YB & Tepe",
+                audio: "assets/audio/museum-duka.mp3",
+                cover: "assets/images/music/museum-duka.jpg"
+            },
+            {
+                title: "Pulang",
+                artist: "for Revenge",
+                audio: "assets/audio/pulang.mp3",
+                cover: "assets/images/music/pulang.jpg"
+            },
+            {
+                title: "Penyangkalan",
+                artist: "for Revenge",
+                audio: "assets/audio/penyangkalan.mp3",
+                cover: "assets/images/music/penyangkalan.jpg"
+            },
+            {
+                title: "Serana",
+                artist: "for Revenge",
+                audio: "assets/audio/serana.mp3",
+                cover: "assets/images/music/serana.jpg"
+            }
+        ];
+
+        const audioPlayer = document.getElementById("audioPlayer");
+        const currentCover = document.getElementById("currentCover");
+        const currentTitle = document.getElementById("currentTitle");
+        const currentArtist = document.getElementById("currentArtist");
+        const playButton = document.getElementById("playButton");
+        const previousButton = document.getElementById("previousButton");
+        const nextButton = document.getElementById("nextButton");
+        const progressBar = document.getElementById("progressBar");
+        const currentTimeLabel = document.getElementById("currentTime");
+        const durationLabel = document.getElementById("duration");
+        const volumeBar = document.getElementById("volumeBar");
+        const trackButtons = document.querySelectorAll(".track");
+
+        let currentIndex = 0;
+
+        // Mengubah angka detik menjadi format menit:detik
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds)) {
+                return "0:00";
+            }
+
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+
+            return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+        }
+
+        // Memuat lagu yang dipilih ke dalam pemutar
+        function loadSong(index) {
+            currentIndex = (index + songs.length) % songs.length;
+
+            const song = songs[currentIndex];
+
+            audioPlayer.src = song.audio;
+            currentCover.src = song.cover;
+            currentCover.alt = `Sampul lagu ${song.title}`;
+            currentTitle.textContent = song.title;
+            currentArtist.textContent = song.artist;
+
+            progressBar.value = 0;
+            currentTimeLabel.textContent = "0:00";
+            durationLabel.textContent = "0:00";
+
+            trackButtons.forEach((button, buttonIndex) => {
+                const isActive = buttonIndex === currentIndex;
+
+                button.classList.toggle("active", isActive);
+                button.querySelector(".track-indicator").textContent =
+                    isActive ? "♫" : "♪";
+            });
+        }
+
+        // Memutar lagu yang sedang dipilih
+        async function playSong() {
+            try {
+                await audioPlayer.play();
+                playButton.innerHTML = "&#10074;&#10074;";
+                playButton.setAttribute("aria-label", "Jeda lagu");
+            } catch (error) {
+                playButton.innerHTML = "&#9654;";
+                playButton.setAttribute("aria-label", "Putar lagu");
+                console.error("Lagu tidak dapat diputar:", error);
+            }
+        }
+
+        // Menghentikan sementara lagu
+        function pauseSong() {
+            audioPlayer.pause();
+            playButton.innerHTML = "&#9654;";
+            playButton.setAttribute("aria-label", "Putar lagu");
+        }
+
+        // Tombol putar dan jeda
+        playButton.addEventListener("click", function () {
+            if (audioPlayer.paused) {
+                playSong();
+            } else {
+                pauseSong();
+            }
+        });
+
+        // Lagu sebelumnya
+        previousButton.addEventListener("click", function () {
+            loadSong(currentIndex - 1);
+            playSong();
+        });
+
+        // Lagu berikutnya
+        nextButton.addEventListener("click", function () {
+            loadSong(currentIndex + 1);
+            playSong();
+        });
+
+        // Memilih lagu dari daftar putar
+        trackButtons.forEach((button) => {
+            button.addEventListener("click", function () {
+                const selectedIndex = Number(button.dataset.index);
+
+                loadSong(selectedIndex);
+                playSong();
+            });
+        });
+
+        // Memperbarui progress saat lagu berjalan
+        audioPlayer.addEventListener("timeupdate", function () {
+            if (audioPlayer.duration) {
+                const progress =
+                    (audioPlayer.currentTime / audioPlayer.duration) * 100;
+
+                progressBar.value = progress;
+                currentTimeLabel.textContent =
+                    formatTime(audioPlayer.currentTime);
+            }
+        });
+
+        // Menampilkan durasi lagu setelah metadata tersedia
+        audioPlayer.addEventListener("loadedmetadata", function () {
+            durationLabel.textContent = formatTime(audioPlayer.duration);
+        });
+
+        // Mengatur posisi lagu melalui progress bar
+        progressBar.addEventListener("input", function () {
+            if (audioPlayer.duration) {
+                audioPlayer.currentTime =
+                    (Number(progressBar.value) / 100) * audioPlayer.duration;
+            }
+        });
+
+        // Mengatur volume pemutar
+        volumeBar.addEventListener("input", function () {
+            audioPlayer.volume = Number(volumeBar.value);
+        });
+
+        // Memutar lagu selanjutnya setelah lagu selesai
+        audioPlayer.addEventListener("ended", function () {
+            loadSong(currentIndex + 1);
+            playSong();
+        });
+
+        // Menyesuaikan tampilan tombol jika audio dijeda
+        audioPlayer.addEventListener("pause", function () {
+            playButton.innerHTML = "&#9654;";
+            playButton.setAttribute("aria-label", "Putar lagu");
+        });
+
+        // Menyesuaikan tampilan tombol jika audio mulai diputar
+        audioPlayer.addEventListener("play", function () {
+            playButton.innerHTML = "&#10074;&#10074;";
+            playButton.setAttribute("aria-label", "Jeda lagu");
+        });
+
+        // Volume awal dan lagu pertama
+        audioPlayer.volume = Number(volumeBar.value);
+        loadSong(0);
+
+        // Mengatur menu navigasi pada layar kecil
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+    </script>
+
+</body>
+</html>

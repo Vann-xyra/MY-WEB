@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kumpulan proyek dan karya pembelajaran Evan di bidang teknologi dan kreativitas.">
+    <title>Karya & Proyek — EVAN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101820;
+            --navy-soft: #17232d;
+            --panel: #1c2933;
+            --gold: #d6bd8a;
+            --cream: #f5f1e8;
+            --muted: #a6adb2;
+            --line: rgba(214, 189, 138, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(16, 24, 32, 0.96);
+        }
+
+        .navbar {
+            max-width: 1180px;
+            min-height: 82px;
+            margin: auto;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.83rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            padding: 8px 12px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1080px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        .hero {
+            padding: 100px 0 80px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            font-family: "Playfair Display", serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            margin: 20px 0;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+        }
+
+        .projects {
+            padding: 85px 0 100px;
+        }
+
+        .section-heading {
+            margin-bottom: 42px;
+        }
+
+        .section-heading h2 {
+            margin-top: 12px;
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .section-heading p {
+            max-width: 650px;
+            margin-top: 14px;
+            color: var(--muted);
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 45px;
+            padding: 42px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .project:last-child {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .project-number {
+            color: var(--gold);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .project h3 {
+            margin: 12px 0;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+        }
+
+        .project-type {
+            color: var(--gold);
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .project-description {
+            color: var(--muted);
+        }
+
+        .project-description strong {
+            color: var(--cream);
+        }
+
+        .project-details {
+            margin-top: 20px;
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        .project-details li {
+            margin: 7px 0;
+            padding-left: 4px;
+        }
+
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 26px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.88rem;
+        }
+
+        .project-link:hover {
+            color: var(--cream);
+            border-color: var(--cream);
+        }
+
+        .note {
+            margin-top: 70px;
+            padding: 38px;
+            border-left: 2px solid var(--gold);
+            background: var(--navy-soft);
+        }
+
+        .note h2 {
+            margin-bottom: 12px;
+            font-size: 1.8rem;
+        }
+
+        .note p {
+            max-width: 760px;
+            color: var(--muted);
+        }
+
+        .note strong {
+            color: var(--cream);
+        }
+
+        footer {
+            padding: 28px 24px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                padding-top: 15px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .project {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 36px, 1080px);
+            }
+
+            .hero {
+                padding: 75px 0 60px;
+            }
+
+            .projects {
+                padding: 65px 0 75px;
+            }
+
+            .project {
+                padding: 32px 0;
+            }
+
+            .note {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigasi utama website -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="Index.html" class="brand">EVAN.</a>
+
+            <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+                MENU
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="Index.html">Beranda</a></li>
+                <li><a href="Tentang.html">Tentang</a></li>
+                <li><a href="Perjalanan.html">Perjalanan</a></li>
+                <li><a href="Hobi.html">Hobi</a></li>
+                <li><a href="Karya.html" class="active">Karya</a></li>
+                <li><a href="Video.html">Video</a></li>
+                <li><a href="Musik.html">Musik</a></li>
+                <li><a href="Kontak.html">Kontak</a></li>
+                <li><a href="Rahasia.html">Rahasia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Pengantar halaman karya -->
+        <section class="hero">
+            <div class="container">
+                <span class="eyebrow">Arsip karya / 01</span>
+                <h1>Ide yang diwujudkan menjadi <span>karya.</span></h1>
+                <p>
+                    Bagian ini berisi beberapa proyek dan hasil pekerjaan yang
+                    pernah aku buat selama belajar. Sebagian merupakan tugas
+                    pembelajaran, dan semuanya menjadi bagian dari prosesku
+                    untuk terus mencoba hal baru.
+                </p>
+            </div>
+        </section>
+
+        <!-- Daftar proyek -->
+        <section class="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Pilihan proyek</span>
+                    <h2>Yang pernah kukerjakan.</h2>
+                    <p>
+                        Tidak harus selalu sempurna. Setiap karya punya cerita
+                        dan pelajaran tersendiri di balik proses pembuatannya.
+                    </p>
+                </div>
+
+                <article class="project">
+                    <div>
+                        <span class="project-number">PROJECT — 01</span>
+                        <h3>Kupas Tuntas VLAN & DHCP Server</h3>
+                        <span class="project-type">Jaringan komputer</span>
+                    </div>
+
+                    <div>
+                        <p class="project-description">
+                            Sebuah buku panduan praktis yang membahas simulasi
+                            <strong>VLAN dan DHCP Server menggunakan Cisco Packet Tracer</strong>.
+                            Proyek ini menjadi salah satu cara untuk merangkum
+                            materi jaringan ke dalam bentuk panduan yang lebih
+                            terstruktur dan mudah dipelajari.
+                        </p>
+
+                        <ul class="project-details">
+                            <li>Membahas konsep VLAN dan DHCP Server.</li>
+                            <li>Menggunakan simulasi jaringan Cisco Packet Tracer.</li>
+                            <li>Menyusun panduan langkah demi langkah.</li>
+                        </ul>
+
+                        <div class="project-actions">
+                            <a href="assets/documents/buku-vlan-dhcp.pdf" class="project-link" target="_blank">
+                                Buka buku digital <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div>
+                        <span class="project-number">PROJECT — 02</span>
+                        <h3>PasarCircle</h3>
+                        <span class="project-type">Website & teknologi AI</span>
+                    </div>
+
+                    <div>
+                        <p class="project-description">
+                            PasarCircle merupakan proyek website yang aku
+                            kembangkan sebagai bagian dari eksplorasi dunia
+                            web dan teknologi. Proyek ini menjadi kesempatan
+                            untuk mencoba menggabungkan ide, tampilan antarmuka,
+                            dan pemanfaatan teknologi AI.
+                        </p>
+
+                        <ul class="project-details">
+                            <li>Berupa proyek website.</li>
+                            <li>Menjadi sarana belajar pengembangan web.</li>
+                            <li>Memiliki dokumentasi dalam bentuk PDF.</li>
+                        </ul>
+
+                        <div class="project-actions">
+                            <a href="projects/pasar-circle/Index.html" class="project-link">
+                                Kunjungi website <span aria-hidden="true">↗</span>
+                            </a>
+
+                            <a href="assets/documents/pasar-circle.pdf" class="project-link" target="_blank">
+                                Lihat dokumentasi <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div>
+                        <span class="project-number">PROJECT — 03</span>
+                        <h3>Karya Editing Video</h3>
+                        <span class="project-type">Kreativitas digital</span>
+                    </div>
+
+                    <div>
+                        <p class="project-description">
+                            Selain bidang jaringan dan website, aku juga pernah
+                            membuat karya berupa video editing. Dalam prosesnya,
+                            aku mencoba mengolah teks dan elemen visual menjadi
+                            sebuah video yang memiliki suasana dan pesan tersendiri.
+                        </p>
+
+                        <ul class="project-details">
+                            <li>Mengolah teks dan visual.</li>
+                            <li>Mengatur komposisi serta perpindahan adegan.</li>
+                            <li>Mencoba membangun suasana melalui editing.</li>
+                        </ul>
+
+                        <div class="project-actions">
+                            <a href="Video.html" class="project-link">
+                                Lihat karya video <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Catatan tentang proses berkarya -->
+                <aside class="note">
+                    <h2>Masih dalam proses berkembang.</h2>
+                    <p>
+                        Karya-karya di atas merupakan bagian dari perjalanan
+                        belajarku. Aku masih perlu banyak berlatih dan memperbaiki
+                        kemampuan, baik dalam bidang jaringan, pengembangan
+                        website, maupun editing video. <strong>Bagiku, setiap
+                        proyek adalah kesempatan untuk memahami sesuatu yang
+                        sebelumnya belum pernah kucoba.</strong>
+                    </p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 EVAN — Website Pribadi.</p>
+    </footer>
+
+    <script>
+        // Mengatur menu navigasi pada layar berukuran kecil
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+    </script>
+
+</body>
+</html>

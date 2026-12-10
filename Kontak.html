@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Halaman kontak website pribadi Evan.">
+    <title>Kontak | EVAN — Website Pribadi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101820;
+            --navy-light: #182631;
+            --panel: #202d37;
+            --gold: #d6bd8a;
+            --cream: #f5f1e8;
+            --muted: #a9b1b6;
+            --line: rgba(214, 189, 138, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(16, 24, 32, 0.96);
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-family: "Playfair Display", serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.84rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .page-heading {
+            padding: 90px 0 55px;
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Playfair Display", serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        h1 {
+            margin: 18px 0;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+        }
+
+        .page-heading p {
+            max-width: 620px;
+            color: var(--muted);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 70px;
+            padding-bottom: 100px;
+        }
+
+        .section-title {
+            margin-bottom: 14px;
+            font-size: 2rem;
+        }
+
+        .section-description {
+            margin-bottom: 30px;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .social-list {
+            list-style: none;
+            border-top: 1px solid var(--line);
+        }
+
+        .social-list li {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 4px;
+            transition: padding 0.2s ease;
+        }
+
+        .social-link:hover {
+            padding-left: 12px;
+        }
+
+        .social-name {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .social-handle {
+            display: block;
+            color: var(--muted);
+            font-size: 0.82rem;
+            overflow-wrap: anywhere;
+        }
+
+        .social-arrow {
+            color: var(--gold);
+            font-size: 1.3rem;
+        }
+
+        .contact-note {
+            margin-top: 28px;
+            padding: 20px;
+            border-left: 2px solid var(--gold);
+            background: var(--navy-light);
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .form-panel {
+            padding: 34px;
+            border: 1px solid var(--line);
+            background: var(--navy-light);
+        }
+
+        .form-panel h2 {
+            margin-bottom: 8px;
+            font-size: 2rem;
+        }
+
+        .form-panel > p {
+            margin-bottom: 28px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--cream);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid rgba(245, 241, 232, 0.16);
+            border-radius: 2px;
+            outline: none;
+            background: #101820;
+            color: var(--cream);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 135px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .submit-button:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .form-status {
+            min-height: 24px;
+            margin-top: 16px;
+            color: var(--gold);
+            font-size: 0.86rem;
+        }
+
+        footer {
+            padding: 28px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .contact-layout {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                position: relative;
+                min-height: 72px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                z-index: 5;
+                top: 72px;
+                left: 0;
+                right: 0;
+                padding: 20px;
+                border: 1px solid var(--line);
+                background: var(--navy-light);
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .page-heading {
+                padding: 65px 0 40px;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                padding-bottom: 70px;
+            }
+
+            .form-panel {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar container" aria-label="Navigasi utama">
+            <a href="Index.html" class="brand">EVAN.</a>
+
+            <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Buka navigasi" aria-expanded="false">
+                Menu
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="Index.html">Beranda</a>
+                <a href="Tentang.html">Tentang</a>
+                <a href="Perjalanan.html">Perjalanan</a>
+                <a href="Hobi.html">Hobi</a>
+                <a href="Karya.html">Karya</a>
+                <a href="Video.html">Video</a>
+                <a href="Musik.html">Musik</a>
+                <a href="Kontak.html" class="active">Kontak</a>
+                <a href="Rahasia.html">Rahasia</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container page-heading">
+            <span class="eyebrow">Let's Connect</span>
+            <h1>Temukan aku<br>di dunia digital.</h1>
+            <p>
+                Kalau ingin mengenal lebih jauh, melihat aktivitas,
+                atau sekadar menyapa, kamu bisa menemukanku melalui
+                beberapa akun media sosial berikut.
+            </p>
+        </section>
+
+        <section class="container contact-layout">
+            <article>
+                <span class="eyebrow">Social Media</span>
+                <h2 class="section-title">Terhubung denganku.</h2>
+                <p class="section-description">
+                    Berikut beberapa platform yang aku gunakan.
+                    Klik salah satu untuk mengunjungi profilku.
+                </p>
+
+                <ul class="social-list">
+                    <li>
+                        <a class="social-link"
+                           href="https://github.com/Vann-xyra"
+                           target="_blank" rel="noopener noreferrer">
+                            <span>
+                                <span class="social-name">GitHub</span>
+                                <span class="social-handle">github.com/Vann-xyra</span>
+                            </span>
+                            <span class="social-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="social-link"
+                           href="https://www.instagram.com/vannyxra?evlk=MXAyOWgwaHZmbnB6OA=="
+                           target="_blank" rel="noopener noreferrer">
+                            <span>
+                                <span class="social-name">Instagram</span>
+                                <span class="social-handle">@vannyxra</span>
+                            </span>
+                            <span class="social-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="social-link"
+                           href="https://www.tiktok.com/@_pluv1onyx"
+                           target="_blank" rel="noopener noreferrer">
+                            <span>
+                                <span class="social-name">TikTok</span>
+                                <span class="social-handle">@_pluv1onyx</span>
+                            </span>
+                            <span class="social-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <aside class="contact-note">
+                    <strong>Catatan kecil:</strong>
+                    Aku mungkin tidak selalu aktif membalas pesan,
+                    tetapi kamu tetap bisa menyapaku melalui akun-akun tersebut.
+                </aside>
+            </article>
+
+            <article class="form-panel">
+                <span class="eyebrow">Send a Message</span>
+                <h2>Kirim pesan.</h2>
+                <p>
+                    Isi formulir berikut sebagai contoh penggunaan
+                    elemen form dalam HTML.
+                </p>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="nama">Nama</label>
+                        <input
+                            type="text"
+                            id="nama"
+                            name="nama"
+                            placeholder="Masukkan nama kamu"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Alamat email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="nama@email.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tujuan">Tujuan pesan</label>
+                        <select id="tujuan" name="tujuan" required>
+                            <option value="">Pilih tujuan pesan</option>
+                            <option value="perkenalan">Perkenalan</option>
+                            <option value="pertanyaan">Bertanya</option>
+                            <option value="kolaborasi">Ajakan kolaborasi</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pesan">Pesan</label>
+                        <textarea
+                            id="pesan"
+                            name="pesan"
+                            placeholder="Tulis pesan kamu di sini..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        Kirim Pesan
+                    </button>
+
+                    <p class="form-status" id="formStatus" role="status"
+                       aria-live="polite"></p>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 EVAN — Website Pribadi.</p>
+            <p>Dibuat sebagai bagian dari Pembelajaran 15 HTML.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("show");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+
+        // Formulir ini merupakan demonstrasi HTML, bukan layanan pengiriman pesan.
+        const contactForm = document.getElementById("contactForm");
+        const formStatus = document.getElementById("formStatus");
+
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            formStatus.textContent =
+                "Formulir ini hanya contoh tampilan. Untuk menghubungiku, gunakan akun media sosial di sebelah kiri.";
+
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>

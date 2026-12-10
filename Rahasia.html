@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Satu halaman kecil yang menyimpan sebuah cerita pribadi.">
+    <title>Rahasia | EVAN — Website Pribadi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101820;
+            --navy-light: #182631;
+            --gold: #d6bd8a;
+            --cream: #f5f1e8;
+            --muted: #a9b1b6;
+            --line: rgba(214, 189, 138, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse at 50% 40%, rgba(214, 189, 138, 0.08), transparent 55%),
+                var(--navy);
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(16, 24, 32, 0.96);
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-family: "Playfair Display", serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.84rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            cursor: pointer;
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 80px 0;
+        }
+
+        .secret-content {
+            width: min(760px, 90%);
+            margin: auto;
+            text-align: center;
+            animation: appear 1.2s ease both;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 36px 0;
+            color: var(--gold);
+        }
+
+        .ornament::before,
+        .ornament::after {
+            width: 65px;
+            height: 1px;
+            background: var(--line);
+            content: "";
+        }
+
+        .ornament span {
+            font-size: 1.1rem;
+        }
+
+        h1,
+        h2 {
+            font-family: "Playfair Display", serif;
+            font-weight: 500;
+        }
+
+        h1 {
+            margin: 24px 0;
+            font-size: clamp(3rem, 8vw, 5.8rem);
+            line-height: 1.1;
+        }
+
+        h1 em {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .main-quote {
+            max-width: 590px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: clamp(1rem, 2vw, 1.12rem);
+        }
+
+        .story {
+            max-width: 540px;
+            margin: 48px auto 0;
+            padding: 30px 25px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .story p {
+            color: var(--cream);
+            font-family: "Playfair Display", serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.9;
+        }
+
+        .story small {
+            display: block;
+            margin-top: 20px;
+            color: var(--gold);
+            font-family: "DM Sans", sans-serif;
+            font-size: 0.72rem;
+            font-style: normal;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 42px;
+            padding: 12px 24px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.85rem;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        footer {
+            padding: 28px 0;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                position: relative;
+                min-height: 72px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                z-index: 5;
+                top: 72px;
+                left: 0;
+                right: 0;
+                padding: 20px;
+                border: 1px solid var(--line);
+                background: var(--navy-light);
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            main {
+                padding: 65px 0;
+            }
+
+            .story {
+                padding: 25px 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar container" aria-label="Navigasi utama">
+            <a href="Index.html" class="brand">EVAN.</a>
+
+            <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Buka navigasi" aria-expanded="false">
+                Menu
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="Index.html">Beranda</a>
+                <a href="Tentang.html">Tentang</a>
+                <a href="Perjalanan.html">Perjalanan</a>
+                <a href="Hobi.html">Hobi</a>
+                <a href="Karya.html">Karya</a>
+                <a href="Video.html">Video</a>
+                <a href="Musik.html">Musik</a>
+                <a href="Kontak.html">Kontak</a>
+                <a href="Rahasia.html" class="active">Rahasia</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="secret-content">
+            <span class="eyebrow">A Little Secret</span>
+
+            <div class="ornament">
+                <span aria-hidden="true">✦</span>
+            </div>
+
+            <h1>
+                Tidak semua<br>
+                cerita perlu <em>diceritakan.</em>
+            </h1>
+
+            <p class="main-quote">
+                Sejak masa MPLS, ada seseorang yang perlahan menjadi bagian istimewa dalam hidupku. Ada perasaan dan cerita yang tidak selalu bisa kuungkapkan melalui kata-kata. Aku memilih untuk tidak menceritakan semuanya secara terbuka, bukan karena ingin menyembunyikan keberadaannya, tetapi karena ada hal-hal yang terasa lebih berharga ketika tidak perlu dijelaskan kepada semua orang.
+            </p>
+            <br>
+            <p class="main-quote">
+                Mungkin bagi sebagian orang, halaman ini hanya berisi rangkaian kalimat biasa. Namun, bagi mereka yang sudah mengetahui ceritanya, mungkin beberapa petunjuk di halaman lain akan terasa cukup familiar.
+            </p>
+            <div class="story">
+                <p>
+                    "There is beauty in knowing without having to say it. And somehow, even her name is pretty."
+                </p>
+
+                <small>— Vannyxra</small>
+            </div>
+
+            <div class="ornament">
+                <span aria-hidden="true">✦</span>
+            </div>
+
+            <a href="Index.html" class="back-link">
+                Kembali ke Beranda
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 EVAN — Website Pribadi.</p>
+            <p>Ada cerita yang cukup menjadi rahasia.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("show");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+    </script>
+</body>
+</html>

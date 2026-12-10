@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mengenal Evan lebih dekat melalui profil, pendidikan, karakter, dan ketertarikannya.">
+
+    <title>Tentang Saya — EVAN</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+        :root {
+            --navy: #101820;
+            --navy-light: #17232e;
+            --navy-soft: #202e39;
+            --gold: #d6bd8a;
+            --cream: #f5f1e8;
+            --muted: #a9b2b8;
+            --line: rgba(214, 189, 138, .2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* NAVIGASI */
+        .navbar {
+            min-height: 86px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--gold);
+        }
+
+        .brand span {
+            color: var(--cream);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            color: var(--muted);
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            display: block;
+            width: 17px;
+            height: 1px;
+            background: var(--gold);
+            margin-top: 6px;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        /* PEMBUKA HALAMAN */
+        .page-heading {
+            padding: 85px 10% 55px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 35px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .page-heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px, 7vw, 76px);
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .page-heading h1 span {
+            color: var(--gold);
+        }
+
+        .page-heading p {
+            max-width: 550px;
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* KONTEN UTAMA */
+        .about-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 75px 8%;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .portrait {
+            position: relative;
+            max-width: 370px;
+        }
+
+        .portrait img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border: 1px solid var(--gold);
+            padding: 10px;
+            background: var(--navy-light);
+        }
+
+        .portrait-label {
+            position: absolute;
+            bottom: 22px;
+            left: -18px;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 13px 18px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .intro-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .intro-text h2 span {
+            color: var(--gold);
+        }
+
+        .intro-text p {
+            color: #c0c7cb;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 17px;
+        }
+
+        .intro-text strong {
+            color: var(--cream);
+        }
+
+        .intro-text em {
+            color: var(--gold);
+        }
+
+        /* IDENTITAS */
+        .section-title {
+            margin-top: 100px;
+            margin-bottom: 32px;
+        }
+
+        .section-title small {
+            color: var(--gold);
+            letter-spacing: 3px;
+            font-size: 10px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 12px;
+            line-height: 1.8;
+        }
+
+        .identity-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .identity-table th,
+        .identity-table td {
+            padding: 19px 20px;
+            border-bottom: 1px solid var(--line);
+            font-size: 13px;
+        }
+
+        .identity-table th {
+            width: 30%;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .identity-table td {
+            color: var(--cream);
+        }
+
+        .identity-table tr:hover {
+            background: rgba(255,255,255,.025);
+        }
+
+        /* ALASAN MEMILIH TJKT */
+        .reason-section {
+            margin-top: 95px;
+            padding: 45px;
+            background: var(--navy-light);
+            border-left: 2px solid var(--gold);
+        }
+
+        .reason-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .reason-section h2 span {
+            color: var(--gold);
+        }
+
+        .reason-section p {
+            color: #c0c7cb;
+            font-size: 14px;
+            line-height: 2;
+            max-width: 850px;
+        }
+
+        /* KARAKTER DIRI */
+        .character-section {
+            margin-top: 95px;
+        }
+
+        .character-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+        }
+
+        .character-item {
+            background: var(--navy);
+            padding: 30px 25px;
+            min-height: 170px;
+            transition: background .3s;
+        }
+
+        .character-item:hover {
+            background: var(--navy-light);
+        }
+
+        .character-item .number {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .character-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 500;
+            margin: 15px 0 9px;
+        }
+
+        .character-item p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* HAL KECIL YANG KHAS */
+        .little-things {
+            margin-top: 95px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .little-things h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .little-things h2 span {
+            color: var(--gold);
+        }
+
+        .little-things p {
+            color: #c0c7cb;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .little-things ul {
+            list-style: none;
+            margin-top: 18px;
+        }
+
+        .little-things li {
+            color: var(--muted);
+            font-size: 13px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .little-things li::before {
+            content: "—";
+            color: var(--gold);
+            margin-right: 12px;
+        }
+
+        /* PENUTUP */
+        .closing {
+            margin-top: 100px;
+            padding: 55px 30px;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            text-align: center;
+        }
+
+        .closing p {
+            max-width: 650px;
+            margin: auto;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 3vw, 34px);
+            line-height: 1.5;
+        }
+
+        .closing span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .footer {
+            min-height: 90px;
+            padding: 25px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .footer span {
+            color: var(--gold);
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 1050px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .about-container {
+                padding-left: 7%;
+                padding-right: 7%;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 86px;
+                left: 0;
+                right: 0;
+                background: var(--navy-light);
+                padding: 25px 7%;
+                flex-direction: column;
+                align-items: flex-start;
+                border-bottom: 1px solid var(--line);
+                gap: 20px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .page-heading {
+                padding: 65px 8% 45px;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 55px;
+            }
+
+            .portrait {
+                max-width: 310px;
+                margin: auto;
+            }
+
+            .intro-text {
+                text-align: left;
+            }
+
+            .character-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .little-things {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .brand {
+                font-size: 23px;
+            }
+
+            .page-heading h1 {
+                font-size: 48px;
+            }
+
+            .about-container {
+                padding: 55px 7%;
+            }
+
+            .intro-text h2,
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .identity-table th,
+            .identity-table td {
+                padding: 15px 10px;
+                font-size: 11px;
+            }
+
+            .identity-table th {
+                width: 35%;
+            }
+
+            .reason-section {
+                padding: 30px 23px;
+            }
+
+            .reason-section h2 {
+                font-size: 29px;
+            }
+
+            .character-list {
+                grid-template-columns: 1fr;
+            }
+
+            .character-item {
+                min-height: auto;
+            }
+
+            .little-things h2 {
+                font-size: 30px;
+            }
+
+            .footer {
+                padding: 25px 7%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+    <header class="navbar">
+
+        <a href="Index.html" class="brand">E<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav aria-label="Navigasi utama">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html">Beranda</a></li>
+                <li><a href="Tentang.html" class="active">Tentang Saya</a></li>
+                <li><a href="Perjalanan.html">Perjalanan</a></li>
+                <li><a href="Hobi.html">Minat</a></li>
+                <li><a href="Karya.html">Karya</a></li>
+                <li><a href="Video.html">Video</a></li>
+                <li><a href="Musik.html">Musik</a></li>
+                <li><a href="Kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- JUDUL HALAMAN -->
+        <section class="page-heading">
+            <div class="eyebrow">Mengenal lebih dekat</div>
+
+            <h1>Tentang <span>Saya.</span></h1>
+
+            <p>
+                Setiap orang punya cerita, kebiasaan, dan cara pandangnya
+                masing-masing. Halaman ini berisi sedikit gambaran tentang
+                siapa aku dan hal-hal yang membentuk diriku sekarang.
+            </p>
+        </section>
+
+        <div class="about-container">
+
+            <!-- PERKENALAN -->
+            <section class="intro-grid">
+
+                <div class="portrait">
+                    <img
+                        src="assets/images/foto-profil.jpg"
+                        alt="Foto Evan"
+                    >
+                    <div class="portrait-label">
+                        THIS IS ME
+                    </div>
+                </div>
+
+                <div class="intro-text">
+
+                    <div class="eyebrow">01 — Perkenalan</div>
+
+                    <h2>Hai, aku <span>Evan.</span></h2>
+
+                    <p>
+                        Namaku Evan Alfian Putra Pratama. Saat ini aku
+                        merupakan siswa kelas XI TJKT 1 di
+                        <strong>SMK Negeri 8 Semarang.</strong>
+                    </p>
+
+                    <p>
+                        Aku termasuk orang yang cenderung pendiam,
+                        tetapi bukan berarti tidak suka berinteraksi.
+                        Terkadang aku hanya membutuhkan sedikit waktu
+                        untuk merasa nyaman memulai percakapan.
+                    </p>
+
+                    <p>
+                        Aku juga senang membantu orang lain, berusaha
+                        bersikap baik, dan menyelesaikan tanggung jawab
+                        yang sudah diberikan. Di sisi lain, aku punya
+                        banyak ketertarikan, terutama pada teknologi,
+                        komputer, musik, dan dunia kreatif.
+                    </p>
+
+                    <p>
+                        Aku mungkin belum punya semua jawaban tentang
+                        masa depan, tetapi aku ingin terus mencoba
+                        berbagai hal dan menemukan bidang yang benar-benar
+                        ingin aku tekuni.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- IDENTITAS -->
+            <section>
+
+                <div class="section-title">
+                    <small>02 — IDENTITAS</small>
+                    <h2>Sekilas tentang diriku</h2>
+                    <p>Beberapa informasi dasar untuk mengenalku lebih jauh.</p>
+                </div>
+
+                <table class="identity-table">
+
+                    <tr>
+                        <th>Nama lengkap</th>
+                        <td>Evan Alfian Putra Pratama</td>
+                    </tr>
+
+                    <tr>
+                        <th>Nama panggilan</th>
+                        <td>Evan</td>
+                    </tr>
+
+                    <tr>
+                        <th>Sekolah</th>
+                        <td>SMK Negeri 8 Semarang</td>
+                    </tr>
+
+                    <tr>
+                        <th>Kelas</th>
+                        <td>XI TJKT 1</td>
+                    </tr>
+
+                    <tr>
+                        <th>Jurusan</th>
+                        <td>Teknik Jaringan Komputer dan Telekomunikasi</td>
+                    </tr>
+
+                    <tr>
+                        <th>Bidang ketertarikan</th>
+                        <td>Teknologi, komputer, jaringan, dan kreativitas digital</td>
+                    </tr>
+
+                </table>
+
+            </section>
+
+            <!-- ALASAN MEMILIH TJKT -->
+            <section class="reason-section">
+
+                <div class="eyebrow">03 — Pilihan pendidikan</div>
+
+                <h2>Kenapa memilih <span>TJKT?</span></h2>
+
+                <p>
+                    Ketertarikanku pada komputer sudah menjadi salah satu
+                    alasan utama memilih jurusan ini. Awalnya aku ingin
+                    mempelajari bagaimana cara merakit dan memperbaiki PC.
+                    Namun, setelah masuk TJKT, aku mulai mengenal lebih
+                    banyak hal, mulai dari jaringan komputer, konfigurasi
+                    perangkat, hingga berbagai teknologi yang digunakan
+                    dalam kehidupan sehari-hari.
+                </p>
+
+                <p style="margin-top: 17px;">
+                    Semakin banyak materi yang dipelajari, semakin banyak
+                    pula hal baru yang membuatku penasaran. Walaupun
+                    tidak semuanya mudah, aku ingin memahami bidang ini
+                    lebih jauh.
+                </p>
+
+            </section>
+
+            <!-- KARAKTER -->
+            <section class="character-section">
+
+                <div class="section-title">
+                    <small>04 — KARAKTER DIRI</small>
+                    <h2>Hal yang menggambarkan diriku</h2>
+                    <p>
+                        Tidak ada manusia yang sempurna. Ini beberapa
+                        sifat yang berusaha aku pertahankan dan kembangkan.
+                    </p>
+                </div>
+
+                <div class="character-list">
+
+                    <article class="character-item">
+                        <span class="number">01</span>
+                        <h3>Baik hati</h3>
+                        <p>
+                            Berusaha memperlakukan orang lain dengan baik
+                            dan tidak keberatan membantu ketika dibutuhkan.
+                        </p>
+                    </article>
+
+                    <article class="character-item">
+                        <span class="number">02</span>
+                        <h3>Pendiam</h3>
+                        <p>
+                            Tidak selalu menjadi orang yang memulai
+                            percakapan, tetapi tetap bisa menikmati
+                            kebersamaan dengan orang lain.
+                        </p>
+                    </article>
+
+                    <article class="character-item">
+                        <span class="number">03</span>
+                        <h3>Tekun</h3>
+                        <p>
+                            Berusaha menyelesaikan sesuatu dengan baik,
+                            terutama ketika sudah menjadi tanggung jawab.
+                        </p>
+                    </article>
+
+                    <article class="character-item">
+                        <span class="number">04</span>
+                        <h3>Suka menolong</h3>
+                        <p>
+                            Senang ketika bisa memberikan bantuan,
+                            meskipun hanya melalui hal-hal sederhana.
+                        </p>
+                    </article>
+
+                    <article class="character-item">
+                        <span class="number">05</span>
+                        <h3>Penuh rasa ingin tahu</h3>
+                        <p>
+                            Tertarik mencari tahu cara kerja teknologi
+                            dan hal-hal baru yang belum pernah dipelajari.
+                        </p>
+                    </article>
+
+                    <article class="character-item">
+                        <span class="number">06</span>
+                        <h3>Terus belajar</h3>
+                        <p>
+                            Tidak selalu langsung memahami sesuatu,
+                            tetapi berusaha belajar dari kesalahan
+                            dan pengalaman.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- HAL KECIL YANG KHAS -->
+            <section class="little-things">
+
+                <div>
+                    <div class="eyebrow">05 — Sedikit keunikan</div>
+
+                    <h2>Hal kecil yang mungkin <span>mudah diingat.</span></h2>
+
+                    <p>
+                        Selain hal-hal yang berkaitan dengan sekolah
+                        dan teknologi, ada beberapa kebiasaan sederhana
+                        yang cukup menggambarkan diriku.
+                    </p>
+                </div>
+
+                <div>
+                    <ul>
+                        <li>Hampir selalu membawa tas merah berukuran besar ke sekolah.</li>
+                        <li>Menggunakan kacamata dalam aktivitas sehari-hari.</li>
+                        <li>Suka menghabiskan waktu dengan game dan musik.</li>
+                        <li>Bisa tertarik pada hal teknis sekaligus dunia kreatif.</li>
+                    </ul>
+                </div>
+
+            </section>
+
+            <!-- PENUTUP -->
+            <section class="closing">
+                <p>
+                    <span>"A work in progress, with countless stories yet to unfold"</span>
+                </p>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>© 2026 <span>EVAN</span> — Website Pribadi.</p>
+
+        <a href="Perjalanan.html">Lanjut mengenal perjalananku →</a>
+
+    </footer>
+
+    <script>
+        // Mengatur menu navigasi pada layar kecil.
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "×" : "☰";
+        });
+
+        // Menutup menu setelah tautan dipilih.
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
+    </script>
+
+</body>
+</html>

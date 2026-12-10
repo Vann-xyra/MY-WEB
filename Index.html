@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website pribadi EVAN — ruang untuk mengenal saya, perjalanan belajar, minat, dan karya.">
+
+    <title>EVAN — Website Pribadi</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+        :root {
+            --navy: #101820;
+            --navy-light: #17232e;
+            --navy-soft: #202e39;
+            --gold: #d6bd8a;
+            --cream: #f5f1e8;
+            --muted: #a9b2b8;
+            --line: rgba(214, 189, 138, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--navy);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* NAVIGASI UTAMA */
+        .navbar {
+            width: 100%;
+            min-height: 86px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--gold);
+        }
+
+        .brand span {
+            color: var(--cream);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 29px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            color: var(--muted);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            display: block;
+            width: 17px;
+            height: 1px;
+            background: var(--gold);
+            margin-top: 6px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            width: 42px;
+            height: 42px;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        /* BAGIAN UTAMA */
+        .hero {
+            min-height: calc(100vh - 86px);
+            padding: 75px 10% 85px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: center;
+            gap: 90px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 390px;
+            height: 390px;
+            border: 1px solid rgba(214, 189, 138, 0.08);
+            border-radius: 50%;
+            left: -220px;
+            top: 100px;
+            pointer-events: none;
+        }
+
+        /* FOTO PROFIL */
+        .photo-area {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        .photo-frame {
+            position: relative;
+            padding: 12px;
+            border: 1px solid var(--gold);
+            background: var(--navy-light);
+        }
+
+        .photo-frame::before {
+            content: "";
+            position: absolute;
+            top: -13px;
+            left: 20px;
+            width: 55%;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .photo-frame img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center;
+            background: var(--navy-soft);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: -20px;
+            right: -25px;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 15px 22px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .photo-number {
+            position: absolute;
+            top: 20px;
+            left: -38px;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            writing-mode: vertical-rl;
+            letter-spacing: 3px;
+        }
+
+        /* TEKS PERKENALAN */
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 27px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 35px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(65px, 9vw, 112px);
+            font-weight: 600;
+            line-height: 0.95;
+            letter-spacing: -4px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 34px;
+        }
+
+        .description {
+            max-width: 510px;
+            color: #c0c7cb;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 24px;
+        }
+
+        .description strong {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .description mark {
+            background: transparent;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold);
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        /* TOMBOL */
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 49px;
+            padding: 0 24px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .button-primary {
+            background: var(--gold);
+            color: var(--navy);
+            border: 1px solid var(--gold);
+        }
+
+        .button-primary:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .button-outline {
+            border: 1px solid rgba(245, 241, 232, 0.3);
+            color: var(--cream);
+        }
+
+        .button-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* BAGIAN MINAT */
+        .interests {
+            padding: 30px 10%;
+            background: var(--navy-light);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .interest-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .interest-heading {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        .interest-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .interest-list li {
+            color: var(--muted);
+            border: 1px solid rgba(245, 241, 232, 0.13);
+            padding: 9px 15px;
+            font-size: 11px;
+            transition: 0.3s;
+        }
+
+        .interest-list li:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        /* PENUTUP */
+        .footer {
+            min-height: 90px;
+            padding: 25px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .footer span {
+            color: var(--gold);
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1050px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding-left: 7%;
+                padding-right: 7%;
+                gap: 55px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .navbar {
+                min-height: 75px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                right: 0;
+                padding: 20px 6%;
+                background: var(--navy-light);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 65px;
+                padding: 65px 9% 75px;
+            }
+
+            .photo-area {
+                max-width: 330px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .eyebrow {
+                justify-content: center;
+            }
+
+            .description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .interest-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .interest-list {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand {
+                font-size: 23px;
+            }
+
+            .hero {
+                padding-top: 50px;
+                gap: 55px;
+            }
+
+            .hero-content h1 {
+                font-size: 76px;
+            }
+
+            .photo-area {
+                max-width: 280px;
+            }
+
+            .photo-caption {
+                right: -12px;
+                font-size: 9px;
+            }
+
+            .photo-number {
+                left: -23px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+
+            .button {
+                padding: 0 17px;
+                font-size: 10px;
+            }
+
+            .interests {
+                padding: 28px 8%;
+            }
+
+            .footer {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 8%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGASI WEBSITE -->
+    <header class="navbar">
+
+        <a href="Index.html" class="brand">
+            E<span>.</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav aria-label="Navigasi utama">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="Index.html" class="active">Beranda</a></li>
+                <li><a href="Tentang.html">Tentang Saya</a></li>
+                <li><a href="Perjalanan.html">Perjalanan</a></li>
+                <li><a href="Hobi.html">Minat</a></li>
+                <li><a href="Karya.html">Karya</a></li>
+                <li><a href="Video.html">Video</a></li>
+                <li><a href="Musik.html">Musik</a></li>
+                <li><a href="Kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PERKENALAN UTAMA -->
+        <section class="hero">
+
+            <div class="photo-area">
+
+                <span class="photo-number">WEBSITE PRIBADI — 2026</span>
+
+                <div class="photo-frame">
+                    <img
+                        src="assets/images/foto-profil2.jpg"
+                        alt="Foto profil Evan"
+                    >
+                </div>
+
+                <div class="photo-caption">
+                    SELAMAT DATANG DI WEBSITEKU
+                </div>
+
+            </div>
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    Sedikit tentang diriku
+                </div>
+
+                <h1>Halo,<br><span>Saya EVAN.</span></h1>
+
+                <p class="subtitle">
+                    Website Pribadi
+                </p>
+
+                <p class="description">
+                    Hai, aku Evan. Aku adalah seseorang yang tertarik dengan
+                    dunia <strong>teknologi, komputer, dan hal-hal kreatif.</strong>
+                    Di sini aku ingin berbagi sedikit cerita tentang diriku,
+                    apa yang sedang kupelajari, hal-hal yang kusukai,
+                    serta beberapa karya yang pernah kubuat.
+                </p>
+
+                <p class="description">
+                    Bagiku, belajar bukan selalu tentang langsung memahami
+                    semuanya. Terkadang ada hal yang membingungkan,
+                    ada kesalahan yang harus diperbaiki, dan ada pengalaman
+                    baru yang membuatku semakin penasaran.
+                    <mark>Perjalanan ini masih terus berjalan.</mark>
+                </p>
+
+                <p class="signature">
+                    "a negative mind won't give you a positive life."
+                </p>
+
+                <div class="hero-actions">
+                    <a href="Tentang.html" class="button button-primary">
+                        KENALI AKU
+                    </a>
+
+                    <a href="Karya.html" class="button button-outline">
+                        LIHAT KARYAKU
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BEBERAPA MINAT -->
+        <section class="interests">
+
+            <div class="interest-inner">
+
+                <h2 class="interest-heading">
+                    Hal yang kusukai
+                </h2>
+
+                <ul class="interest-list">
+                    <li>Teknologi</li>
+                    <li>Video Editing</li>
+                    <li>Musik</li>
+                    <li>Film & Anime</li>
+                    <li>Gaming</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER WEBSITE -->
+    <footer class="footer">
+
+        <p>
+            © 2026 <span>EVAN</span> — Website Pribadi.
+        </p>
+
+        <a href="Rahasia.html">
+            Ada sesuatu di sini.
+        </a>
+
+    </footer>
+
+    <script>
+        // Mengatur menu navigasi pada layar kecil.
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "×" : "☰";
+        });
+
+        // Menutup menu setelah salah satu tautan dipilih.
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
+    </script>
+
+</body>
+</html>

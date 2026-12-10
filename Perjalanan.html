@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Perjalanan belajar Evan di jurusan Teknik Jaringan Komputer dan Telekomunikasi.">
+    <title>Perjalanan Belajar — EVAN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101820;
+            --navy-soft: #17232d;
+            --panel: #1c2933;
+            --gold: #d6bd8a;
+            --cream: #f5f1e8;
+            --muted: #a6adb2;
+            --line: rgba(214, 189, 138, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .site-header {
+            width: 100%;
+            border-bottom: 1px solid var(--line);
+            background: rgba(16, 24, 32, 0.96);
+        }
+
+        .navbar {
+            max-width: 1180px;
+            min-height: 82px;
+            margin: auto;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.83rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            padding: 8px 12px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1080px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        .page-intro {
+            padding: 100px 0 75px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            font-family: "Playfair Display", serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .page-intro h1 {
+            max-width: 800px;
+            margin: 20px 0;
+            font-size: clamp(2.8rem, 7vw, 5.3rem);
+        }
+
+        .page-intro h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .page-intro p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .journey {
+            padding: 85px 0 100px;
+        }
+
+        .section-heading {
+            margin-bottom: 48px;
+        }
+
+        .section-heading h2 {
+            margin-top: 12px;
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .section-heading p {
+            max-width: 620px;
+            margin-top: 14px;
+            color: var(--muted);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 850px;
+            margin-left: 8px;
+            padding-left: 38px;
+            border-left: 1px solid var(--line);
+        }
+
+        .journey-item {
+            position: relative;
+            padding: 0 0 55px 10px;
+        }
+
+        .journey-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .journey-item::before {
+            position: absolute;
+            top: 8px;
+            left: -45px;
+            width: 13px;
+            height: 13px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            background: var(--navy);
+            content: "";
+        }
+
+        .step-number {
+            color: var(--gold);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+
+        .journey-item h3 {
+            margin: 10px 0 12px;
+            font-size: 1.8rem;
+        }
+
+        .journey-item p {
+            max-width: 690px;
+            color: var(--muted);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+            list-style: none;
+        }
+
+        .tag-list li {
+            padding: 5px 12px;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            color: var(--gold);
+            font-size: 0.76rem;
+        }
+
+        .reflection {
+            margin-top: 100px;
+            padding: 55px;
+            border: 1px solid var(--line);
+            background: var(--navy-soft);
+        }
+
+        .reflection h2 {
+            margin: 12px 0 18px;
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+        }
+
+        .reflection p {
+            max-width: 760px;
+            color: var(--muted);
+        }
+
+        .reflection strong {
+            color: var(--cream);
+        }
+
+        .next-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 28px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            padding: 28px 24px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                align-items: flex-start;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                padding-top: 15px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 36px, 1080px);
+            }
+
+            .page-intro {
+                padding: 75px 0 55px;
+            }
+
+            .journey {
+                padding: 65px 0 75px;
+            }
+
+            .timeline {
+                padding-left: 25px;
+            }
+
+            .journey-item {
+                padding-left: 8px;
+            }
+
+            .journey-item::before {
+                left: -32px;
+            }
+
+            .journey-item h3 {
+                font-size: 1.5rem;
+            }
+
+            .reflection {
+                margin-top: 70px;
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigasi utama website -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="Index.html" class="brand">EVAN.</a>
+
+            <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+                MENU
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="Index.html">Beranda</a></li>
+                <li><a href="Tentang.html">Tentang</a></li>
+                <li><a href="Perjalanan.html" class="active">Perjalanan</a></li>
+                <li><a href="Hobi.html">Hobi</a></li>
+                <li><a href="Karya.html">Karya</a></li>
+                <li><a href="Video.html">Video</a></li>
+                <li><a href="Musik.html">Musik</a></li>
+                <li><a href="Kontak.html">Kontak</a></li>
+                <li><a href="Rahasia.html">Rahasia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Pembuka halaman perjalanan -->
+        <section class="page-intro">
+            <div class="container">
+                <span class="eyebrow">Catatan Pembelajaran / 01</span>
+                <h1>Belajar, mencoba, lalu <span>memahami.</span></h1>
+                <p>
+                    Bagiku, belajar TJKT bukan hanya menghafal istilah atau mengikuti
+                    langkah praktik. Ada banyak hal baru yang awalnya terasa asing,
+                    beberapa kali membingungkan, tetapi perlahan mulai bisa dipahami.
+                </p>
+            </div>
+        </section>
+
+        <!-- Urutan pengalaman belajar di jurusan TJKT -->
+        <section class="journey">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Dari dasar hingga praktik</span>
+                    <h2>Perjalanan belajarku.</h2>
+                    <p>
+                        Beberapa materi dan pengalaman yang pernah aku temui selama
+                        mempelajari Teknik Jaringan Komputer dan Telekomunikasi.
+                    </p>
+                </div>
+
+                <div class="timeline">
+
+                    <article class="journey-item">
+                        <span class="step-number">01 — MEMULAI</span>
+                        <h3>Mengenal dasar jaringan</h3>
+                        <p>
+                            Aku mulai mengenal bagaimana komputer dapat saling terhubung.
+                            Dari sini aku belajar tentang jaringan komputer, alamat IP,
+                            dan beberapa konsep dasar yang menjadi fondasi untuk materi
+                            berikutnya.
+                        </p>
+                        <ul class="tag-list">
+                            <li>Jaringan komputer</li>
+                            <li>IP Address</li>
+                            <li>Dasar komunikasi data</li>
+                        </ul>
+                    </article>
+
+                    <article class="journey-item">
+                        <span class="step-number">02 — MEMAHAMI</span>
+                        <h3>Belajar bilangan biner</h3>
+                        <p>
+                            Salah satu materi yang cukup menantang adalah bilangan biner.
+                            Aku belajar memahami hubungan antara bilangan desimal dan
+                            biner serta bagaimana sistem bilangan digunakan dalam dunia
+                            komputer dan jaringan.
+                        </p>
+                        <ul class="tag-list">
+                            <li>Biner</li>
+                            <li>Desimal</li>
+                            <li>Sistem bilangan</li>
+                        </ul>
+                    </article>
+
+                    <article class="journey-item">
+                        <span class="step-number">03 — MENCOBA</span>
+                        <h3>Simulasi jaringan dengan Cisco Packet Tracer</h3>
+                        <p>
+                            Aku mulai mencoba membuat simulasi jaringan menggunakan
+                            Cisco Packet Tracer. Melalui aplikasi ini, aku bisa
+                            mempelajari hubungan antarperangkat dan memahami bagaimana
+                            sebuah jaringan sederhana dikonfigurasi.
+                        </p>
+                        <ul class="tag-list">
+                            <li>Cisco Packet Tracer</li>
+                            <li>Konfigurasi jaringan</li>
+                            <li>Simulasi</li>
+                        </ul>
+                    </article>
+
+                    <article class="journey-item">
+                        <span class="step-number">04 — PRAKTIK</span>
+                        <h3>Membuat kabel jaringan UTP</h3>
+                        <p>
+                            Pada praktik ini aku belajar mengenal kabel UTP dan konektor
+                            RJ-45. Aku juga mempelajari proses penyusunan warna kabel,
+                            pemasangan konektor, serta pengenalan kabel Cat5, Cat5e,
+                            dan Cat6.
+                        </p>
+                        <ul class="tag-list">
+                            <li>Kabel UTP</li>
+                            <li>RJ-45</li>
+                            <li>Cat5 / Cat5e / Cat6</li>
+                        </ul>
+                    </article>
+
+                    <article class="journey-item">
+                        <span class="step-number">05 — MENGENAL TEKNOLOGI</span>
+                        <h3>Belajar instalasi CCTV</h3>
+                        <p>
+                            Aku juga mempelajari komponen instalasi CCTV, termasuk
+                            kabel coaxial RG-59 dan konektor BNC. Materi ini membuatku
+                            mengenal bahwa jaringan dan telekomunikasi tidak hanya
+                            berkaitan dengan komputer, tetapi juga sistem pengawasan.
+                        </p>
+                        <ul class="tag-list">
+                            <li>CCTV</li>
+                            <li>Coaxial RG-59</li>
+                            <li>Konektor BNC</li>
+                        </ul>
+                    </article>
+
+                    <article class="journey-item">
+                        <span class="step-number">06 — MEMPERLUAS WAWASAN</span>
+                        <h3>Mengenal fiber optik</h3>
+                        <p>
+                            Selanjutnya aku mengenal teknologi fiber optik yang
+                            menggunakan serat khusus untuk menghantarkan informasi
+                            dalam bentuk cahaya. Materi ini memberiku gambaran tentang
+                            teknologi yang banyak digunakan dalam jaringan komunikasi
+                            modern.
+                        </p>
+                        <ul class="tag-list">
+                            <li>Fiber optik</li>
+                            <li>Transmisi data</li>
+                            <li>Telekomunikasi</li>
+                        </ul>
+                    </article>
+
+                </div>
+
+                <!-- Refleksi pribadi setelah mempelajari berbagai materi -->
+                <article class="reflection">
+                    <span class="eyebrow">Sebuah catatan pribadi</span>
+                    <h2>Belum ahli, masih terus belajar.</h2>
+                    <p>
+                        Saat pertama kali mencoba coding atau praktik jaringan,
+                        terkadang aku masih bingung dan harus mengulang beberapa kali.
+                        Ketika menemukan kesalahan, rasanya memang cukup menjengkelkan.
+                        Namun, saat akhirnya berhasil, ada kepuasan tersendiri.
+                        <strong>Aku percaya kemampuan tidak datang secara instan,
+                        melainkan dibangun dari proses mencoba, salah, dan belajar lagi.</strong>
+                    </p>
+
+                    <a href="Karya.html" class="next-link">
+                        Lihat karya yang pernah kubuat <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 EVAN — Website Pribadi.</p>
+    </footer>
+
+    <script>
+        // Mengatur menu navigasi pada layar berukuran kecil
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+    </script>
+
+</body>
+</html>

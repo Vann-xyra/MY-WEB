@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Berbagai hobi, minat, dan hal yang disukai Evan.">
+    <title>Hobi & Minat — EVAN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101820;
+            --navy-soft: #17232d;
+            --panel: #1c2933;
+            --gold: #d6bd8a;
+            --cream: #f5f1e8;
+            --muted: #a6adb2;
+            --line: rgba(214, 189, 138, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--line);
+            background: rgba(16, 24, 32, 0.96);
+        }
+
+        .navbar {
+            max-width: 1180px;
+            min-height: 82px;
+            margin: auto;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 0.83rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--cream);
+            padding: 8px 12px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1080px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        .hero {
+            padding: 100px 0 85px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        h1, h2, h3 {
+            font-family: "Playfair Display", serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .hero h1 {
+            max-width: 850px;
+            margin: 20px 0;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+        }
+
+        .interests {
+            padding: 85px 0 100px;
+        }
+
+        .section-heading {
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            margin-top: 12px;
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .section-heading p {
+            max-width: 620px;
+            margin-top: 14px;
+            color: var(--muted);
+        }
+
+        .interest-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .interest-item {
+            display: grid;
+            grid-template-columns: 90px 1fr 1.1fr;
+            gap: 28px;
+            align-items: start;
+            padding: 32px 12px;
+            border-bottom: 1px solid var(--line);
+            transition: background 0.2s ease, padding 0.2s ease;
+        }
+
+        .interest-item:hover {
+            padding-right: 22px;
+            padding-left: 22px;
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .interest-number {
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+        }
+
+        .interest-item h3 {
+            font-size: 1.65rem;
+        }
+
+        .interest-item p {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .interest-item strong {
+            color: var(--cream);
+        }
+
+        .special-interest {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+            margin-top: 100px;
+            padding: 55px;
+            background: var(--navy-soft);
+            border: 1px solid var(--line);
+        }
+
+        .special-interest h2 {
+            margin: 14px 0 18px;
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .special-interest p {
+            color: var(--muted);
+        }
+
+        .special-interest strong {
+            color: var(--cream);
+        }
+
+        .interest-quote {
+            padding-left: 28px;
+            border-left: 2px solid var(--gold);
+            color: var(--gold);
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-style: italic;
+            line-height: 1.45;
+        }
+
+        .closing {
+            padding: 0 0 100px;
+            text-align: center;
+        }
+
+        .closing h2 {
+            margin: 12px 0;
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .closing p {
+            max-width: 580px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        .next-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 25px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            padding: 28px 24px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                padding-top: 15px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .interest-item {
+                grid-template-columns: 55px 1fr;
+                gap: 14px;
+            }
+
+            .interest-item p {
+                grid-column: 2;
+            }
+
+            .special-interest {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 36px, 1080px);
+            }
+
+            .hero {
+                padding: 75px 0 60px;
+            }
+
+            .interests {
+                padding: 65px 0 75px;
+            }
+
+            .interest-item {
+                padding: 25px 5px;
+            }
+
+            .interest-item:hover {
+                padding-right: 10px;
+                padding-left: 10px;
+            }
+
+            .interest-item h3 {
+                font-size: 1.4rem;
+            }
+
+            .special-interest {
+                margin-top: 70px;
+                padding: 30px 24px;
+            }
+
+            .closing {
+                padding-bottom: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigasi utama -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="Index.html" class="brand">EVAN.</a>
+
+            <button class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+                MENU
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="Index.html">Beranda</a></li>
+                <li><a href="Tentang.html">Tentang</a></li>
+                <li><a href="Perjalanan.html">Perjalanan</a></li>
+                <li><a href="Hobi.html" class="active">Hobi</a></li>
+                <li><a href="Karya.html">Karya</a></li>
+                <li><a href="Video.html">Video</a></li>
+                <li><a href="Musik.html">Musik</a></li>
+                <li><a href="Kontak.html">Kontak</a></li>
+                <li><a href="Rahasia.html">Rahasia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Pengantar halaman -->
+        <section class="hero">
+            <div class="container">
+                <span class="eyebrow">Di luar ruang kelas</span>
+                <h1>Hal-hal kecil yang membuat hidup lebih <span>berwarna.</span></h1>
+                <p>
+                    Tidak semua waktuku dihabiskan untuk belajar. Ada banyak hal
+                    yang kusukai, mulai dari menikmati cerita, mendengarkan musik,
+                    sampai mengikuti perkembangan teknologi dan dunia balap.
+                </p>
+            </div>
+        </section>
+
+        <!-- Daftar hobi dan minat -->
+        <section class="interests">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Yang kusukai</span>
+                    <h2>Beragam minat, satu cerita.</h2>
+                    <p>
+                        Beberapa kegiatan dan hal yang sering menarik perhatianku
+                        ketika sedang punya waktu luang.
+                    </p>
+                </div>
+
+                <div class="interest-list">
+
+                    <article class="interest-item">
+                        <span class="interest-number">01</span>
+                        <h3>Bermain game</h3>
+                        <p>
+                            Salah satu cara untuk mengisi waktu luang. Bagiku,
+                            bermain game bisa menjadi hiburan sekaligus tantangan
+                            yang membuatku ingin terus mencoba.
+                        </p>
+                    </article>
+
+                    <article class="interest-item">
+                        <span class="interest-number">02</span>
+                        <h3>Film & K-drama</h3>
+                        <p>
+                            Aku suka menikmati berbagai cerita melalui film dan
+                            drama Korea. Setiap cerita punya suasana dan pengalaman
+                            berbeda untuk dinikmati.
+                        </p>
+                    </article>
+
+                    <article class="interest-item">
+                        <span class="interest-number">03</span>
+                        <h3>Musik</h3>
+                        <p>
+                            Musik sering menjadi teman ketika sedang santai,
+                            mengerjakan sesuatu, atau sekadar ingin menikmati waktu.
+                            Ada beberapa lagu yang selalu ingin kudengarkan kembali.
+                        </p>
+                    </article>
+
+                    <article class="interest-item">
+                        <span class="interest-number">04</span>
+                        <h3>Editing video</h3>
+                        <p>
+                            Aku tertarik menyusun gambar, teks, dan musik menjadi
+                            sebuah video. Aku masih terus belajar menemukan cara
+                            membuat hasil editing yang menarik.
+                        </p>
+                    </article>
+
+                    <article class="interest-item">
+                        <span class="interest-number">05</span>
+                        <h3>Manga & manhwa</h3>
+                        <p>
+                            Membaca manga dan manhwa menjadi salah satu hiburan
+                            favoritku. Aku menikmati alur cerita, karakter, dan
+                            ilustrasi yang ditampilkan.
+                        </p>
+                    </article>
+
+                    <article class="interest-item">
+                        <span class="interest-number">06</span>
+                        <h3>Anime</h3>
+                        <p>
+                            Aku juga suka menonton anime. Salah satu judul yang
+                            menarik perhatianku adalah <strong>Spy × Family</strong>.
+                        </p>
+                    </article>
+
+                    <article class="interest-item">
+                        <span class="interest-number">07</span>
+                        <h3>YouTube & TikTok</h3>
+                        <p>
+                            Aku sering menemukan hiburan, informasi, dan berbagai
+                            hal menarik dari kreator konten maupun video yang lewat
+                            di beranda.
+                        </p>
+                    </article>
+
+                    <article class="interest-item">
+                        <span class="interest-number">08</span>
+                        <h3>Formula 1 & MotoGP</h3>
+                        <p>
+                            Dunia balap juga menjadi salah satu hal yang kuikuti.
+                            Aku tertarik dengan persaingan, strategi, teknologi,
+                            dan perkembangan di balik setiap kompetisi.
+                        </p>
+                    </article>
+
+                    <article class="interest-item">
+                        <span class="interest-number">09</span>
+                        <h3>Teknologi komputer</h3>
+                        <p>
+                            Di luar materi sekolah, aku senang melihat konten
+                            seputar rakit PC, pembongkaran komputer, perbaikan,
+                            dan peningkatan spesifikasi perangkat.
+                        </p>
+                    </article>
+
+                </div>
+
+                <!-- Ketertarikan khusus pada teknologi -->
+                <article class="special-interest">
+                    <div>
+                        <span class="eyebrow">Satu hal yang menarik perhatianku</span>
+                        <h2>Teknologi selalu berkembang.</h2>
+                        <p>
+                            Aku cukup tertarik mengikuti perkembangan kecerdasan
+                            buatan atau AI. Menurutku, teknologi ini bisa membawa
+                            banyak perubahan, termasuk dalam dunia pekerjaan.
+                            Ke depannya, kemampuan untuk berpikir dan menghasilkan
+                            ide bisa menjadi hal yang semakin penting.
+                        </p>
+                    </div>
+
+                    <blockquote class="interest-quote">
+                        "Beyond keeping up with technology lies the curiosity to understand what comes next."
+                    </blockquote>
+                </article>
+            </div>
+        </section>
+
+        <!-- Penutup halaman -->
+        <section class="closing">
+            <div class="container">
+                <span class="eyebrow">Selanjutnya</span>
+                <h2>Dari minat menjadi karya.</h2>
+                <p>
+                    Beberapa ketertarikan itu juga membawaku mencoba berbagai hal
+                    dan menghasilkan karya sederhana selama proses belajar.
+                </p>
+
+                <a href="Karya.html" class="next-link">
+                    Lihat karya dan proyekku <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 EVAN — Website Pribadi.</p>
+    </footer>
+
+    <script>
+        // Mengatur menu navigasi pada layar berukuran kecil
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+    </script>
+
+</body>
+</html>
